@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday</title>
+  <style>
+    :root {
+      --bg: #f3eae8;
+      --card: #fffdfb;
+      --ink: #2b2524;
+      --muted: #6c615f;
+      --accent: #8d6b63;
+      --border: #e6d8d5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 28px 16px 56px;
+    }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 38px;
+      font-weight: 500;
+    }
+    .subtitle {
+      margin: 0 auto;
+      max-width: 480px;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(43, 37, 36, 0.05);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .card-head h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 500;
+    }
+    button {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    video {
+      width: 100%;
+      border-radius: 14px;
+      background: #111;
+      display: block;
+    }
+    .status {
+      margin-top: 10px;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .moment {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--card);
+    }
+    .moment img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .caption {
+      text-align: center;
+      padding: 12px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .note {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-style: italic;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">A Birthday Keepsake</div>
+      <h1>Happy Birthday</h1>
+      <p class="subtitle">
+        Grateful for the laughs, the late nights, the effort you put into every room you walk into, and the steadiness you bring.
+      </p>
+    </header>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Audio &amp; Clip</h2>
+        <button id="playBtn" type="button">Play Sound</button>
+      </div>
+      <video id="clipPlayer" controls playsinline preload="metadata" src="./song.mp4"></video>
+      <div id="clipStatus" class="status">Tap Play Sound if Safari waits for a manual start.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Moments</h2>
+      </div>
+      <div id="gallery" class="grid"></div>
+    </section>
+
+    <footer class="card note">
+      Wishing you a year full of peace, good company, and days that feel as bright as they look.
+    </footer>
+  </main>
+
+  <script>
+    const PHOTOS =
